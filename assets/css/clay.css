@@ -1376,3 +1376,23 @@ footer .brand small { color: var(--muted); }
   .clay-flow { padding: 6px; border-radius: var(--r-md); margin-bottom: 20px; }
   .clay-flow img { border-radius: calc(var(--r-md) - 6px); }
 }
+
+
+/* ============================================================================
+   통합(1~7회차 + 전체 목록) 보강 레이어 (clay-all)
+   - 06회차는 07회차와 같은 골격(.replay 카드, 히어로 탭)이라 clay-07 레이어를
+     그대로 쓰고, 06회차 히어로 일러스트 비율(16:9)과 홈 카드 표지 비율만 맞춘다.
+   - 홈 회차 카드 표지(.cover-art)는 16:11 로 잘라 보여 주므로 06·07 표지도
+     같은 프레임에 자연스럽게 담기도록 object-position 만 조정한다.
+   ============================================================================ */
+.session-page .clay-art { max-height: 360px; }
+.cover-art[src$="session-06-clay.png"] { object-position: center 42%; }
+.cover-art[src$="session-07-clay.png"] { object-position: center 40%; }
+@media (min-width: 1024px) {
+  /* 회차 탭이 8개(전체 목록 + 1~7회차)가 되어 데스크톱에서도 한 줄에 들어가게 살짝 조인다 */
+  .hero .session-links { gap: 6px; }
+  .hero .session-links a { padding: 9px 13px; }
+}
+@media (max-width: 1023px) {
+  .session-page .clay-art { max-height: 260px; }
+}
